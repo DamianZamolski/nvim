@@ -4,6 +4,8 @@ return {
     formatters_by_ft = {
       lua = { "stylua" },
       rust = { "rustfmt" },
+      typescript = { "oxfmt" },
+      typescriptreact = { "oxfmt" },
     },
     format_on_save = {
       timeout_ms = 500,
