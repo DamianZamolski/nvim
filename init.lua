@@ -9,6 +9,16 @@ vim.opt.swapfile = false
 vim.opt.tabstop = 2
 vim.opt.wrap = false
 
+vim.diagnostic.config({
+  jump = {
+    on_jump = function(diagnostic, bufnr)
+      if diagnostic then
+        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor" })
+      end
+    end,
+  },
+})
+
 local telescope = require("telescope.builtin")
 vim.keymap.set("n", "gf", telescope.find_files)
 vim.keymap.set("n", "g/", telescope.live_grep)
