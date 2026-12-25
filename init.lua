@@ -7,6 +7,7 @@ vim.opt.relativenumber = true
 vim.opt.shiftwidth = 2
 vim.opt.swapfile = false
 vim.opt.tabstop = 2
+vim.opt.wrap = false
 
 local telescope = require("telescope.builtin")
 vim.keymap.set("n", "gf", telescope.find_files)
@@ -16,6 +17,8 @@ vim.keymap.set("n", "gh", telescope.help_tags)
 vim.keymap.set("n", "gc", telescope.commands)
 vim.keymap.set("n", "<leader>w", vim.cmd.write)
 vim.keymap.set("n", "<leader>q", vim.cmd.quit)
+vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
+vim.keymap.set({ "n", "x" }, "<leader>Y", '"+Y')
 vim.keymap.set({ "n", "x" }, "<leader>1", ":sort<CR>")
 vim.keymap.set({ "n", "x" }, "<leader>2", ":sort!<CR>")
 vim.keymap.set("n", "<C-j>", "<C-w>w")
