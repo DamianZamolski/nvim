@@ -157,6 +157,7 @@ local groups = {
 
   NvimTreeNormal = { fg = black, bg = surface },
   NvimTreeEndOfBuffer = { fg = surface, bg = surface },
+  NvimTreeWinSeparator = { fg = selection, bg = surface },
   NvimTreeRootFolder = { fg = orange, bold = true },
   NvimTreeFolderIcon = { fg = blue },
   NvimTreeIndentMarker = { fg = black },
