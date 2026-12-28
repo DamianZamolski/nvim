@@ -1,6 +1,7 @@
 vim.cmd.colorscheme("one-light-dz")
 require("config.lazy")
 
+vim.opt.completeopt = { "menuone", "noselect", "popup" }
 vim.opt.expandtab = true
 vim.opt.laststatus = 0
 vim.opt.number = true
@@ -18,6 +19,15 @@ vim.lsp.config("tsc", {
   root_markers = { "tsconfig.json", "package.json", ".git" },
 })
 vim.lsp.enable("tsc")
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+    if client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+    end
+  end,
+})
 
 local telescope = require("telescope.builtin")
 vim.keymap.set("n", "gf", telescope.find_files)
