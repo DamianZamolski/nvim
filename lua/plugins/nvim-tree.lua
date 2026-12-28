@@ -15,4 +15,12 @@ return {
       vim.keymap.del("n", "<C-k>", { buffer = bufnr })
     end,
   },
+  config = function(_, opts)
+    require("nvim-tree").setup(opts)
+    local api = require("nvim-tree.api")
+    api.events.subscribe(api.events.Event.TreeOpen, function()
+      -- an empty local winbar falls back to the global one
+      vim.wo[api.tree.winid()].winbar = " "
+    end)
+  end,
 }

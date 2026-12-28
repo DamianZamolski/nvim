@@ -2,11 +2,14 @@ vim.cmd.colorscheme("one-light-dz")
 require("config.lazy")
 
 vim.opt.expandtab = true
+vim.opt.laststatus = 0
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.ruler = false
 vim.opt.shiftwidth = 2
 vim.opt.swapfile = false
 vim.opt.tabstop = 2
+vim.opt.winbar = "%f%( %m%)"
 vim.opt.wrap = false
 
 vim.diagnostic.config({

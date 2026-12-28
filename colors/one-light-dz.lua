@@ -40,7 +40,7 @@ local groups = {
   SpecialKey = { fg = muted },
   Conceal = { fg = muted },
   WinSeparator = { fg = selection },
-  WinBar = { fg = black, bg = background },
+  WinBar = { fg = black, bg = background, bold = true },
   WinBarNC = { fg = muted, bg = background },
   StatusLine = { fg = black, bg = selection },
   StatusLineNC = { fg = muted, bg = surface },
