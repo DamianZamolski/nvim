@@ -33,19 +33,7 @@ local telescope = require("telescope.builtin")
 vim.keymap.set("n", "gf", telescope.find_files)
 vim.keymap.set("n", "g/", telescope.live_grep)
 vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
-vim.keymap.set("n", "gs", function()
-  local client = vim.lsp.get_clients({ bufnr = 0, name = "tsc" })[1]
-  if not client then
-    return
-  end
-  local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
-  client:request("custom/textDocument/sourceDefinition", params, function(_, result)
-    local location = vim.islist(result) and result[1] or result
-    if location then
-      vim.lsp.util.show_document(location, client.offset_encoding, { focus = true })
-    end
-  end)
-end)
+vim.keymap.set("n", "gs", vim.lsp.buf.definition)
 vim.keymap.set("n", "<leader>w", vim.cmd.write)
 vim.keymap.set("n", "<leader>q", vim.cmd.quit)
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
