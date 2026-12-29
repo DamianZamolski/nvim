@@ -32,6 +32,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 local telescope = require("telescope.builtin")
 vim.keymap.set("n", "gf", telescope.find_files)
 vim.keymap.set("n", "g/", telescope.live_grep)
+vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
 vim.keymap.set("n", "<leader>w", vim.cmd.write)
 vim.keymap.set("n", "<leader>q", vim.cmd.quit)
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
