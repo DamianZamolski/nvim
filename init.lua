@@ -18,7 +18,12 @@ vim.lsp.config("tsc", {
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
   root_markers = { "tsconfig.json", "package.json", ".git" },
 })
-vim.lsp.enable("tsc")
+vim.lsp.config("openscad", {
+  cmd = { "openscad-lsp", "--stdio" },
+  filetypes = { "openscad" },
+  root_markers = { ".git" },
+})
+vim.lsp.enable({ "openscad", "tsc" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
