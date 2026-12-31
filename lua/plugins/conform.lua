@@ -11,6 +11,7 @@ return {
       jsonc = { "oxfmt" },
       typescript = { "oxfmt" },
       typescriptreact = { "oxfmt" },
+      zsh = { "shfmt" },
     },
     formatters = {
       oxfmt = { args = { "$FILENAME" }, stdin = false },
