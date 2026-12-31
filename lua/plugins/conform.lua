@@ -3,6 +3,7 @@ return {
   opts = {
     formatters_by_ft = {
       lua = { "stylua" },
+      openscad = { lsp_format = "prefer" },
       rust = { "rustfmt" },
       css = { "oxfmt" },
       javascript = { "oxfmt" },
